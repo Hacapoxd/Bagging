@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+data/raw/
+videos/
+*.mp4
+*.mkv
+*.mov
+*.webm
+docs/guion_*.md
