@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bagging (Bootstrap Aggregating) — CAPIA TINTAYA HARRISON</title>
+  <link rel="stylesheet" href="design_system.css" />
+</head>
+<body>
+  <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+  <div class="deck">
+    <!-- Slide 1 -->
+    <section class="slide active">
+      <div class="grid-cover">
+        <div>
+          <span class="tag">RECUPERACIÓN · SEMANA 5 · SUBTEMA ASIGNADO</span>
+          <h1>Bagging<br/><span style="color: var(--accent-cyan);">Bootstrap Aggregating</span></h1>
+          <p style="margin-top: 12px; color: var(--text-muted);">Fundamentos teóricos y aplicación original al <strong>Ingreso Laboral en Perú y Puno (ENAHO 2024 — Módulo 05)</strong> en Python + Positron.</p>
+        </div>
+        <img class="visual" src="assets/portada_bagging_puno.jpg" alt="Ilustración Bagging en Puno" />
+      </div>
+      <div class="grid-3 cam-safe-row">
+        <div class="box box-accent"><h3>Estudiante</h3><p>CAPIA TINTAYA HARRISON</p></div>
+        <div class="box box-orange"><h3>Código / N.º</h3><p>221301 · N.º 5</p></div>
+        <div class="box box-emerald"><h3>Subtema</h3><p>Bagging (Breiman, 1996)</p></div>
+      </div>
+    </section>
+
+    <!-- Slide 2 -->
+    <section class="slide">
+      <div>
+        <span class="tag">DEFINICIÓN Y ARQUITECTURA</span>
+        <h2>¿Qué es Bagging (Bootstrap Aggregating)?</h2>
+        <img class="visual" style="max-height: 315px; object-fit: contain; background: #0f172a;" src="assets/diagrama_bagging_bootstrap.jpg" alt="Diagrama de 4 etapas de Bagging" />
+        <div class="grid-3 cam-safe-row" style="margin-top: 12px;">
+          <div class="box box-accent"><p><span class="highlight">1. Bootstrap:</span> genera <em>B</em> muestras aleatorias <strong>con reemplazo</strong> del mismo tamaño <em>n</em>.</p></div>
+          <div class="box box-orange"><p><span class="highlight-orange">2. Paralelo:</span> entrena <em>B</em> modelos base independientes (árboles profundos).</p></div>
+          <div class="box box-emerald"><p><span class="highlight-emerald">3. Agregación:</span> promedia en regresión o vota por mayoría en clasificación.</p></div>
+        </div>
+      </div>
+      <p class="slide-note">Propuesto por Leo Breiman (1996) para estabilizar algoritmos de aprendizaje con alta varianza.</p>
+    </section>
+
+    <!-- Slide 3 -->
+    <section class="slide">
+      <div>
+        <span class="tag">FUNDAMENTO ESTADÍSTICO</span>
+        <h2>El Muestreo Bootstrap y el Error Fuera de Bolsa (OOB)</h2>
+        <div class="grid-2">
+          <div class="box box-accent">
+            <h3>¿Por qué quedan datos fuera?</h3>
+            <ul>
+              <li>Al sacar <em>n</em> observaciones <strong>con reemplazo</strong>, la probabilidad de que un dato nunca sea elegido es:</li>
+              <li><code>P(OOB) = (1 - 1/n)ⁿ → e⁻¹ ≈ 0.3679 (36.8%)</code></li>
+              <li>Cada árbol se entrena con ~<strong>63.2%</strong> de observaciones únicas y deja fuera ~<strong>36.8%</strong>.</li>
+            </ul>
+          </div>
+          <div class="box box-orange">
+            <h3>Validación OOB sin costo extra</h3>
+            <ul>
+              <li>Cada observación se predice usando únicamente el ~37% de árboles que <strong>no la vieron</strong> en entrenamiento.</li>
+              <li>En nuestra base ENAHO 2024 (<em>n</em> = 39,144): proporción empírica = <span class="highlight-orange">36.77%</span> (teórica 36.79%).</li>
+              <li>Resultado: <span class="highlight-emerald">OOB R² = 0.5248</span> vs. CV5 R² = 0.5258.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <p class="slide-note">El error OOB actúa como una validación cruzada integrada y gratuita en cada modelo Bagging.</p>
+    </section>
+
+    <!-- Slide 4 -->
+    <section class="slide">
+      <div>
+        <span class="tag">FUNDAMENTO MATEMÁTICO</span>
+        <h2>¿Por qué Bagging Reduce la Varianza?</h2>
+        <div class="grid-2">
+          <div class="box box-emerald">
+            <h3>Fórmula de Agregación y Varianza</h3>
+            <ul>
+              <li>Predicción agregada en regresión:<br/><code>f̂_bag(x) = (1/B) · Σ f̂*ᵇ(x)</code></li>
+              <li>Si cada árbol tiene varianza <code>σ²</code> y correlación promedio <code>ρ</code> entre pares de árboles:<br/><code>Var(f̂_bag) = ρ·σ² + ((1 - ρ) / B)·σ²</code></li>
+              <li>Cuando <code>B → ∞</code>, el segundo término desaparece, dejando solo <code>ρ·σ²</code>.</li>
+            </ul>
+          </div>
+          <div class="box box-accent">
+            <h3>Consecuencias Prácticas</h3>
+            <ul>
+              <li><strong>Sesgo:</strong> se mantiene bajo (igual que el de un árbol profundo).</li>
+              <li><strong>Varianza:</strong> cae drásticamente (en nuestro experimento en Puno bajó <span class="highlight-emerald">-94.2%</span>).</li>
+              <li><strong>No sobreajusta con más árboles:</strong> subir <em>B</em> de 100 a 300 solo estabiliza el error.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <p class="slide-note">Descomposición del error: Error = Ruido (σ²) + Sesgo² + Varianza → Bagging ataca directamente la varianza.</p>
+    </section>
+
+    <!-- Slide 5 -->
+    <section class="slide">
+      <div>
+        <span class="tag">TEOREMA DE BREIMAN (1996)</span>
+        <h2>¿Cuándo Funciona Bagging? Inestables vs. Estables</h2>
+        <div class="grid-2">
+          <img class="chart" src="../outputs/figures/06_inestable_vs_estable_bagging.png" alt="Modelos inestables vs estables con Bagging" />
+          <div class="box box-orange">
+            <h3>Prueba Real en ENAHO 2024</h3>
+            <ul>
+              <li><strong>Árbol Profundo (Inestable):</strong> cambiar pocos datos altera todo el árbol. Bagging reduce su RMSE en Puno de <span class="highlight-orange">0.980 → 0.693</span> (MAE baja de S/ 888 a S/ 465).</li>
+              <li><strong>Regresión Ridge (Estable):</strong> un modelo lineal casi no cambia ante muestras bootstrap. Con Bagging su RMSE queda idéntico (<span class="highlight">0.672 → 0.672</span>).</li>
+              <li><strong>Regla de oro:</strong> Bagging solo aporta ganancias reales sobre estimadores de <strong>alta varianza</strong>.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <p class="slide-note">Evidencia empírica exacta del principio central de Breiman (1996) sobre 48,931 trabajadores peruanos.</p>
+    </section>
+
+    <!-- Slide 6 -->
+    <section class="slide">
+      <div>
+        <span class="tag">ANATOMÍA Y VARIANTES</span>
+        <h2>Variantes de Bagging y Puente hacia Random Forest</h2>
+        <div class="grid-4 cam-safe-row">
+          <div class="box box-emerald">
+            <h3>Bagging Clásico</h3>
+            <p><code>bootstrap=True</code>, <code>max_samples=1.0</code>, <code>max_features=1.0</code>. Usa todas las variables en cada corte.</p>
+          </div>
+          <div class="box box-accent">
+            <h3>Pasting (Breiman, 1999)</h3>
+            <p><code>bootstrap=False</code>, <code>max_samples=0.7</code>. Muestrea subconjuntos <strong>sin reemplazo</strong> (útil en datasets enormes).</p>
+          </div>
+          <div class="box box-orange">
+            <h3>Random Subspaces</h3>
+            <p><code>max_features=0.6</code>. Muestrea columnas por árbol para reducir la correlación <code>ρ</code> entre árboles.</p>
+          </div>
+          <div class="box box-accent">
+            <h3>Puente a Random Forest</h3>
+            <p>Lleva la idea al nivel de <strong>cada nodo</strong> (<code>m = √p</code>), reduciendo aún más <code>ρ·σ²</code>.</p>
+          </div>
+        </div>
+      </div>
+      <p class="slide-note">Hiperparámetros clave en scikit-learn: <code>n_estimators</code>, <code>max_samples</code>, <code>max_features</code>, <code>bootstrap</code> y <code>oob_score</code>.</p>
+    </section>
+
+    <!-- Slide 7 -->
+    <section class="slide">
+      <div>
+        <span class="tag">EJEMPLO ORIGINAL · PERÚ Y PUNO</span>
+        <h2>Mercado Laboral e Ingreso Mensual (ENAHO 2024 — Módulo 05)</h2>
+        <div class="grid-2">
+          <div class="box box-accent">
+            <h3>Datos Reales del INEI</h3>
+            <ul>
+              <li><strong>Fuente:</strong> ENAHO 2024, Módulo 05 (<em>Empleo e Ingresos</em>, <code>Enaho01a-2024-500.csv</code>).</li>
+              <li><strong>Muestra filtrada:</strong> <strong>48,931 trabajadores ocupados</strong> en todo el Perú, de los cuales <strong>1,447 residen en Puno</strong> (UBIGEO 21).</li>
+              <li><strong>Variable objetivo:</strong> <code>log(1 + ingreso_mensual)</code> (reportando también error real en Soles S/).</li>
+            </ul>
+          </div>
+          <div class="box box-orange">
+            <h3>22 Predictores Laborales (Cero Fuga)</h3>
+            <ul>
+              <li><strong>Capital humano:</strong> edad, edad², sexo, nivel educativo y educación superior.</li>
+              <li><strong>Condiciones de empleo:</strong> horas semanales, jornada completa, contrato formal (<code>P511A</code>), contabilidad formal (<code>P510B</code>), tamaño de empresa y sector público.</li>
+              <li><strong>Estructura productiva:</strong> gran sector CIIU Rev. 4 (agricultura, comercio, construcción, servicios), área rural y Puno.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <p class="slide-note">Partición estratificada 80/20 preservando la región Puno y los 4 cuartiles de ingreso laboral.</p>
+    </section>
+
+    <!-- Slide 8 -->
+    <section class="slide">
+      <div>
+        <span class="tag">ANÁLISIS EXPLORATORIO (EDA)</span>
+        <h2>Brecha Salarial Real: Perú vs. Puno</h2>
+        <div class="grid-2">
+          <img class="chart" src="../outputs/figures/01_distribucion_ingreso_peru_puno.png" alt="Distribución de ingreso Perú vs Puno" />
+          <img class="chart" src="../outputs/figures/02_ingreso_por_educacion_y_sector_puno.png" alt="Brechas laborales en Puno" />
+        </div>
+      </div>
+      <p class="slide-note">Mediana nacional: S/ 1,193/mes vs. Puno: S/ 803/mes (Puno urbano S/ 1,081 vs. Puno rural S/ 604).</p>
+    </section>
+
+    <!-- Slide 9 -->
+    <section class="slide">
+      <div>
+        <span class="tag">DEMOSTRACIÓN TEÓRICA EN DATOS REALES</span>
+        <h2>Convergencia OOB y Estabilidad de Varianza en Puno</h2>
+        <div class="grid-2">
+          <img class="chart" src="../outputs/figures/04_convergencia_oob_bagging.png" alt="Convergencia OOB vs B" />
+          <img class="chart" src="../outputs/figures/05_estabilidad_varianza_puno.png" alt="Reducción de varianza en Puno" />
+        </div>
+      </div>
+      <p class="slide-note">Izquierda: el RMSE OOB y de prueba se estabilizan sin sobreajustar. Derecha: Bagging recorta la varianza en Puno en -94.2%.</p>
+    </section>
+
+    <!-- Slide 10 -->
+    <section class="slide">
+      <div>
+        <span class="tag">RESULTADOS COMPARATIVOS</span>
+        <h2>Comparación de los 7 Modelos: Perú vs. Puno</h2>
+        <div class="kpi-row">
+          <div class="kpi-card"><div class="kpi-value highlight-orange">-0.111</div><div class="kpi-label">R² Árbol Profundo en Puno</div></div>
+          <div class="kpi-card"><div class="kpi-value highlight-emerald">0.446</div><div class="kpi-label">R² Bagging Clásico en Puno</div></div>
+          <div class="kpi-card"><div class="kpi-value highlight">-47.6%</div><div class="kpi-label">Reducción MAE S/ en Puno</div></div>
+          <div class="kpi-card"><div class="kpi-value highlight-emerald">-94.2%</div><div class="kpi-label">Reducción Varianza en Puno</div></div>
+        </div>
+        <div class="grid-2">
+          <img class="chart" style="max-height: 310px;" src="../outputs/figures/07_comparacion_variantes_bagging.png" alt="Comparación de 7 modelos" />
+          <div>
+            <table>
+              <thead>
+                <tr><th>Modelo</th><th>R² Perú</th><th>RMSE Perú</th><th>R² Puno</th><th>MAE Puno</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Árbol Profundo Solo</td><td>0.0312</td><td>0.9063</td><td>-0.1108</td><td>S/ 887.5</td></tr>
+                <tr class="best-row"><td>Bagging Clásico (B=200)</td><td>0.5179</td><td>0.6393</td><td>0.4456</td><td>S/ 464.8</td></tr>
+                <tr><td>Regresión Ridge Sola</td><td>0.4667</td><td>0.6724</td><td>0.4590</td><td>S/ 498.1</td></tr>
+                <tr><td>Bagging + Ridge</td><td>0.4667</td><td>0.6724</td><td>0.4588</td><td>S/ 498.1</td></tr>
+                <tr><td>Pasting (70%)</td><td>0.5118</td><td>0.6434</td><td>0.4409</td><td>S/ 469.9</td></tr>
+                <tr><td>Random Subspaces (60%)</td><td>0.5214</td><td>0.6370</td><td>0.4640</td><td>S/ 464.6</td></tr>
+                <tr><td>Random Forest (Contraste)</td><td>0.5302</td><td>0.6311</td><td>0.4646</td><td>S/ 466.1</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+      <p class="slide-note">OOB R² de Bagging Clásico = 0.5248 (casi idéntico a CV5 = 0.5258). Random Subspaces y RF ganan un extra al reducir ρ.</p>
+    </section>
+
+    <!-- Slide 11 -->
+    <section class="slide">
+      <div>
+        <span class="tag">INTERPRETACIÓN EN PUNO</span>
+        <h2>Importancia por Permutación y 3 Trabajadores Reales</h2>
+        <div class="grid-2">
+          <img class="chart" src="../outputs/figures/08_importancia_permutacion_bagging.png" alt="Importancia por permutación" />
+          <img class="chart" src="../outputs/figures/09_demo_trabajadores_puno.png" alt="3 trabajadores reales de Puno" />
+        </div>
+      </div>
+      <p class="slide-note">En el Caso 3 real de Puno (ingreso S/ 975), el Árbol Solo se dispara a S/ 7,889 por sobreajuste; Bagging corrige a S/ 1,213.</p>
+    </section>
+
+    <!-- Slide 12 -->
+    <section class="slide">
+      <div>
+        <span class="tag">BALANCE CRÍTICO</span>
+        <h2>Ventajas, Limitaciones y Buenas Prácticas de Bagging</h2>
+        <div class="grid-2">
+          <div class="box box-emerald">
+            <h3>Ventajas Clave</h3>
+            <ul>
+              <li><strong>Fácil de paralelizar:</strong> los <em>B</em> árboles son independientes (<code>n_jobs=-1</code>).</li>
+              <li><strong>No sobreajusta al sumar árboles</strong> y ofrece validación <strong>OOB</strong> integrada.</li>
+              <li>Requiere poco ajuste de hiperparámetros y no necesita escalar variables con árboles.</li>
+            </ul>
+          </div>
+          <div class="box box-orange">
+            <h3>Limitaciones a Tener en Cuenta</h3>
+            <ul>
+              <li><strong>Pierde interpretabilidad directa</strong> de un árbol único (se compensa con importancia por permutación).</li>
+              <li><strong>No reduce el sesgo:</strong> si el modelo base es débil o estable (como Ridge), no mejora.</li>
+              <li>Si un predictor domina, los árboles quedan correlacionados (límite <code>ρ·σ²</code> → motiva Random Subspaces / Random Forest).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <p class="slide-note">Buena práctica: usar árboles profundos (bajo sesgo), B >= 100–200, activar oob_score=True y evaluar por permutación.</p>
+    </section>
+
+    <!-- Slide 13 -->
+    <section class="slide">
+      <div>
+        <span class="tag">CIERRE</span>
+        <h2>Conclusiones y Repositorio Reproducible</h2>
+        <div class="grid-2">
+          <div class="box box-emerald">
+            <h3>Hallazgos Empíricos (ENAHO 2024)</h3>
+            <ul>
+              <li>Confirmamos la regla bootstrap OOB (<strong>36.77%</strong> vs. 36.79%) y una reducción de <strong>-94.2% en varianza</strong> en Puno.</li>
+              <li>Bagging rescató al Árbol Profundo en Puno (R² de <strong>-0.111 → 0.446</strong>; MAE de <strong>S/ 888 → S/ 465</strong>), mientras con Ridge quedó sin cambios (teorema de Breiman).</li>
+            </ul>
+          </div>
+          <div class="box box-accent">
+            <h3>Reproducibilidad Completa</h3>
+            <ul>
+              <li>Las variables que más explican el ingreso laboral son <strong>horas semanales, contrato formal, independencia, sexo y nivel educativo</strong>.</li>
+              <li>Código, datos procesados, notebook en <strong>Positron</strong> e historial de commits públicos en: <code>github.com/Hacapoxd/Bagging</code>.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <p class="slide-note">¡Muchas gracias por ver! Todo el proyecto es 100% reproducible en Python + Positron.</p>
+    </section>
+  </div>
+
+  <div class="footer-bar">
+    <div class="controls">
+      <button onclick="prevSlide()">← Anterior</button>
+      <button onclick="nextSlide()">Siguiente →</button>
+      <button onclick="toggleFullscreen()" title="Pantalla completa (tecla F)">Pantalla completa (F)</button>
+      <button onclick="toggleCamGuide()" title="Mostrar/ocultar zona segura de cámara (tecla C)">Cámara (C)</button>
+    </div>
+    <span id="counter">Diapositiva 1 / 13</span>
+    <span>CAPIA TINTAYA HARRISON (221301) · Subtema: Bagging</span>
+  </div>
+
+  <div class="cam-guide">ZONA SEGURA<br/>CÁMARA OBS<br/>(Pulsa C para ocultar)</div>
+
+  <script>
+    const slides = Array.from(document.querySelectorAll(".slide"));
+    const progressFill = document.getElementById("progressFill");
+    let idx = 0;
+    function show(n) {
+      slides[idx].classList.remove("active");
+      idx = (n + slides.length) % slides.length;
+      slides[idx].classList.add("active");
+      document.getElementById("counter").textContent = `Diapositiva ${idx + 1} / ${slides.length}`;
+      progressFill.style.width = `${((idx + 1) / slides.length) * 100}%`;
+    }
+    function nextSlide() { show(idx + 1); }
+    function prevSlide() { show(idx - 1); }
+    function toggleCamGuide() { document.body.classList.toggle("show-cam-guide"); }
+    function toggleFullscreen() {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen().catch(() => {});
+      } else {
+        document.exitFullscreen().catch(() => {});
+      }
+    }
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowRight" || e.key === " ") nextSlide();
+      if (e.key === "ArrowLeft") prevSlide();
+      if (e.key.toLowerCase() === "c") toggleCamGuide();
+      if (e.key.toLowerCase() === "f") toggleFullscreen();
+    });
+    show(0);
+  </script>
+</body>
+</html>
