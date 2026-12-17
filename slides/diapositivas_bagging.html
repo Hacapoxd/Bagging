@@ -44,28 +44,29 @@
     <!-- Slide 3 -->
     <section class="slide">
       <div>
+        <span class="tag">INTUICIÓN VISUAL · DATOS REALES DE PUNO</span>
+        <h2>Árboles Inestables vs. Promedio Bagging</h2>
+        <img class="chart" style="max-height: 410px;" src="../outputs/figures/10_arboles_inestables_vs_bagging.png" alt="3 árboles inestables vs promedio Bagging en Puno" />
+      </div>
+      <p class="slide-note">Izquierda: 3 árboles profundos en 3 muestras bootstrap saltan bruscamente. Derecha: el promedio Bagging (B=200) suaviza los saltos y capta la tendencia real.</p>
+    </section>
+
+    <!-- Slide 4 -->
+    <section class="slide">
+      <div>
         <span class="tag">FUNDAMENTO ESTADÍSTICO</span>
         <h2>El Muestreo Bootstrap y el Error Fuera de Bolsa (OOB)</h2>
-        <div class="grid-2">
+        <img class="chart" style="max-height: 270px; margin-bottom: 12px;" src="../outputs/figures/11_ilustracion_bootstrap_oob.png" alt="Matriz visual Bootstrap In-Bag vs OOB" />
+        <div class="grid-2 cam-safe-row">
           <div class="box box-accent">
-            <h3>¿Por qué quedan datos fuera?</h3>
-            <ul>
-              <li>Al sacar <em>n</em> observaciones <strong>con reemplazo</strong>, la probabilidad de que un dato nunca sea elegido es:</li>
-              <li><code>P(OOB) = (1 - 1/n)ⁿ → e⁻¹ ≈ 0.3679 (36.8%)</code></li>
-              <li>Cada árbol se entrena con ~<strong>63.2%</strong> de observaciones únicas y deja fuera ~<strong>36.8%</strong>.</li>
-            </ul>
+            <p>Al muestrear <em>n</em> datos <strong>con reemplazo</strong>, ~<strong>63.2%</strong> entra al árbol (algunos repetidos 2x, 3x) y <code>(1 - 1/n)ⁿ → e⁻¹ ≈ 36.8%</code> queda <strong>Fuera de Bolsa (OOB)</strong>.</p>
           </div>
           <div class="box box-orange">
-            <h3>Validación OOB sin costo extra</h3>
-            <ul>
-              <li>Cada observación se predice usando únicamente el ~37% de árboles que <strong>no la vieron</strong> en entrenamiento.</li>
-              <li>En nuestra base ENAHO 2024 (<em>n</em> = 39,144): proporción empírica = <span class="highlight-orange">36.77%</span> (teórica 36.79%).</li>
-              <li>Resultado: <span class="highlight-emerald">OOB R² = 0.5248</span> vs. CV5 R² = 0.5258.</li>
-            </ul>
+            <p>En ENAHO 2024: proporción empírica = <span class="highlight-orange">36.77%</span>. Validación gratuita: <span class="highlight-emerald">OOB R² = 0.5248</span> vs. CV5 R² = 0.5258.</p>
           </div>
         </div>
       </div>
-      <p class="slide-note">El error OOB actúa como una validación cruzada integrada y gratuita en cada modelo Bagging.</p>
+      <p class="slide-note">Cada dato se valida únicamente con el ~37% de árboles que no lo vieron al entrenarse.</p>
     </section>
 
     <!-- Slide 4 -->
@@ -302,7 +303,7 @@
       <button onclick="toggleFullscreen()" title="Pantalla completa (tecla F)">Pantalla completa (F)</button>
       <button onclick="toggleCamGuide()" title="Mostrar/ocultar zona segura de cámara (tecla C)">Cámara (C)</button>
     </div>
-    <span id="counter">Diapositiva 1 / 13</span>
+    <span id="counter">Diapositiva 1 / 14</span>
     <span>CAPIA TINTAYA HARRISON (221301) · Subtema: Bagging</span>
   </div>
 
