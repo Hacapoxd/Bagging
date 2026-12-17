@@ -1,0 +1,4 @@
+Caso,Area,Horas_sem,Educ_sup,Contrato_formal,Ingreso_Real_S,Pred_Arbol_S,Pred_Bagging_S,Pred_RF_S
+Caso 1: Rural informal (Puno),Rural,17,No,No,381.6,282.2,382.5,394.7
+Caso 2: Urbano formal superior (Puno),Urbano,1,Sí,Sí,3601.8,3069.4,3502.3,3532.2
+"Caso 3: Caso difícil (Árbol falla, Bagging acierta)",Urbano,48,No,No,974.9,7888.7,1212.7,1140.6

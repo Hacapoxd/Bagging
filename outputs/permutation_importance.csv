@@ -1,0 +1,23 @@
+Variable,Etiqueta,Aumento_RMSE_Permutacion,Desviacion
+horas_semana,Horas trabajadas por semana,0.09365,0.00287
+tiene_contrato_formal,Contrato laboral formal (P511A),0.07238,0.00386
+es_independiente,Trabajador independiente,0.07197,0.00253
+es_mujer,Sexo femenino,0.04111,0.00168
+nivel_educativo,Nivel educativo (escala ENAHO 1-11),0.0355,0.00184
+categoria_ocupacional,Categoría ocupacional (P507),0.0288,0.00159
+tamano_empresa,Tamaño de empresa (1-5),0.02294,0.00075
+sector_ciiu,Gran sector económico (CIIU Rev.4),0.0192,0.00138
+lleva_cuentas_formales,Lleva contabilidad formal (P510B),0.01807,0.00167
+dominio,Dominio geográfico,0.00895,0.00094
+es_sector_publico,Sector público / Estado,0.00713,0.00072
+edad_sq,Edad al cuadrado (efecto experiencia),0.00708,0.00125
+edad,Edad (años),0.00616,0.00124
+estrato,Estrato geográfico,0.00398,0.00075
+es_agricultura,Sector agricultura/ganadería,0.0032,0.00065
+es_puno,Reside en Puno,0.00089,0.00031
+educacion_superior,Educación superior (técnica/univ.),0.00079,0.00029
+es_construccion,Sector construcción,0.00018,7e-05
+es_servicios_estado,Sector educación/salud/Estado,0.00015,0.00014
+es_comercio,Sector comercio,-5e-05,0.00018
+es_rural,Área rural,-0.00012,0.00017
+jornada_completa,Jornada completa (>= 40 h/sem),-0.00063,0.00017

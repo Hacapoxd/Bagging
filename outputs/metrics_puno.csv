@@ -1,0 +1,8 @@
+Modelo,R2,RMSE_log,MAE_log,MAE_Soles
+Árbol Profundo (Inestable Base),-0.1108,0.9803,0.7356,887.5
+"Bagging Clásico (B=200, Árboles)",0.4456,0.6926,0.5287,464.8
+Regresión Ridge (Estable Base),0.459,0.6841,0.5556,498.1
+"Bagging + Ridge (Estable, B=100)",0.4588,0.6843,0.5556,498.1
+"Pasting (Sin reemplazo, 70%)",0.4409,0.6955,0.5323,469.9
+Random Subspaces (60% variables),0.464,0.681,0.533,464.6
+"Random Forest (Contraste, m=sqrt(p))",0.4646,0.6806,0.533,466.1
