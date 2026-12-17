@@ -5,7 +5,7 @@
 - **Código:** `221301` (N.º 5) — FINESI, UNA Puno  
 - **IDE:** Positron + Python 3.12  
 - **Repositorio:** https://github.com/Hacapoxd/Bagging  
-- **Video en YouTube:** *(se actualizará al publicar el video)*
+- **Video en YouTube:** https://youtu.be/oL29bh5LmU4
 
 ---
 
