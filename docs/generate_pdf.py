@@ -36,7 +36,7 @@ def build_pdf(youtube_url: str, out_path: Path) -> None:
     )
     ax.add_patch(header)
     ax.text(0.085, 0.915, "RECUPERACIÓN [EXPOSICIÓN DE CURSO] — NUEVOS TEMAS", color="#38bdf8", fontsize=11, fontweight="bold")
-    ax.text(0.085, 0.878, "Semana 5 · Subtema: Bagging (Bootstrap Aggregating)", color="#ffffff", fontsize=17.5, fontweight="bold")
+    ax.text(0.085, 0.878, "Semana 5 · Subtema: Bagging (Bootstrap Aggregating)", color="#ffffff", fontsize=15.5, fontweight="bold")
 
     # Student card
     student_box = FancyBboxPatch(
